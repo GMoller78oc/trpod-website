@@ -2,9 +2,8 @@ import { motion } from 'motion/react';
 import { ShieldCheck } from 'lucide-react';
 
 const clients = [
-  { name: "Discovery Health" },
-  { name: "Valterra Platinum" },
-  { name: "DRDGOLD" }
+  { name: "DRDGOLD" },
+  { name: "Sandfire Resources" }
 ];
 
 export default function Clients() {
@@ -41,7 +40,7 @@ export default function Clients() {
             </h4>
             <div className="h-px w-full bg-gradient-to-r from-white/10 to-transparent"></div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {clients.map((client, i) => (
               <motion.div 
                 key={client.name}
