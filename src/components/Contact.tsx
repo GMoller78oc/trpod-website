@@ -105,6 +105,7 @@ export default function Contact() {
                   <option>Cloud Architecture</option>
                   <option>Power Platform</option>
                   <option>Fabric Data Architecture</option>
+                  <option>EPM (Fabric Planner)</option>
                   <option>General Inquiry</option>
                 </select>
               </div>

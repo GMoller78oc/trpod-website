@@ -1,0 +1,34 @@
+# TPROD Solutions
+
+> TPROD Solutions is a digital transformation consultancy based in Centurion, South Africa. We deliver cloud architecture, Microsoft Fabric data platforms, enterprise performance management (EPM) with Fabric Planner and Microsoft Power Platform solutions, with a specialised focus on the mining and healthcare sectors.
+
+Website: https://www.tprod.co.za/
+Contact: diederik@tprod.co.za · +27 84 556 5797
+Location: Centurion, Gauteng, South Africa
+
+## About
+
+- Mission: deliver robust cloud architectures and comprehensive Microsoft Power Platform solutions that eliminate operational bottlenecks, visualise critical data and drive sustainable growth.
+- Vision: empower organisations to operate seamlessly and intelligently in the cloud, modernising IT infrastructure and unlocking the value of their data.
+- Experience: 25+ years of specialised systems experience in the mining and healthcare sectors.
+- Clients include DRDGOLD and Sandfire Resources.
+
+## Services
+
+- [Fabric Data Architecture](https://www.tprod.co.za/#services): unify analytics with Microsoft Fabric. OneLake architecture design, Synapse data engineering, DirectLake Power BI integration, real-time analytics governance.
+- [EPM with Fabric Planner](https://www.tprod.co.za/#services): enterprise performance management on Microsoft Fabric. Budgeting and rolling forecasts, driver-based and scenario planning, KPI and performance scorecards, plan-vs-actual reporting in Power BI.
+- [Power Platform Development](https://www.tprod.co.za/#services): custom Power Apps, automated workflows with Power Automate, interactive Power BI dashboards, ESG performance reporting.
+- [Cloud Solutions & Strategy](https://www.tprod.co.za/#services): strategic migration planning, cloud infrastructure architecture, platform modernisation, security and cost optimisation.
+- [Custom Application Development](https://www.tprod.co.za/#services): full-stack web applications, enterprise systems integration, legacy system modernisation, high-performance architectures.
+- [Cloud CRM & Administration](https://www.tprod.co.za/#services): Salesforce administration, CRM workflow automation, third-party system integration, data deduplication and cleansing.
+
+## Selected work
+
+- [ESG Reporting](https://www.tprod.co.za/#work): Power Platform, mining client
+- [Legacy to Azure Transition](https://www.tprod.co.za/#work): cloud migration, financial institution
+- [ERP Reporting](https://www.tprod.co.za/#work): data architecture, DRDGOLD
+- [Workflow Automation](https://www.tprod.co.za/#work): Power Platform, private hospital network
+
+## Contact
+
+Book a consultation at https://www.tprod.co.za/#contact or email diederik@tprod.co.za.

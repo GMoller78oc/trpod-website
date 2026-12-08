@@ -23,7 +23,11 @@ function About() {
         >
           <img 
             src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=1000" 
-            alt="Data and Cloud" 
+            alt="TPROD Solutions consultants working on cloud and data solutions"
+            loading="lazy"
+            decoding="async"
+            width={1000}
+            height={667}
             className="rounded-[2rem] shadow-2xl"
           />
         </motion.div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Cloud, Cog, Database, Network, ArrowRight, CheckCircle2, Code } from 'lucide-react';
+import { Cloud, Cog, Database, Network, ArrowRight, CheckCircle2, Code, ChartGantt } from 'lucide-react';
 import TiltCard, { Depth } from './TiltCard';
 
 const services = [
@@ -19,6 +19,22 @@ const services = [
       "Real-time Analytics Governance"
     ],
     highlight: true
+  },
+  {
+    id: "epm",
+    icon: <ChartGantt size={28} />,
+    title: "EPM with Fabric Planner",
+    shortDesc: "Enterprise performance management on Microsoft Fabric",
+    description: "Connect strategy to execution with enterprise performance management built on your data platform. Using Fabric Planner, we bring budgeting, forecasting and performance reporting together on OneLake, so finance and operations teams plan, measure and adjust against live actuals instead of disconnected spreadsheets.",
+    color: "bg-brand-navy",
+    iconBg: "bg-amber-500/20 text-amber-400",
+    features: [
+      "Budgeting & Rolling Forecasts",
+      "Driver-based & Scenario Planning",
+      "KPI & Performance Scorecards",
+      "Plan vs. Actual Reporting in Power BI"
+    ],
+    highlight: false
   },
   {
     id: "power",

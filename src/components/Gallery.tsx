@@ -94,7 +94,9 @@ export default function Gallery() {
                 <div className="relative rounded-xl overflow-hidden mb-6 aspect-[4/5] bg-zinc-900 border border-white/5">
                   <img 
                     src={project.image} 
-                    alt={project.title}
+                    alt={`${project.title} – ${project.category} project for ${project.client}`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>

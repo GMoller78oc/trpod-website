@@ -6,6 +6,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 const NetworkScene = lazy(() => import('./three/NetworkScene'));
 
 function supportsWebGL() {
+  if (typeof document === 'undefined') return false; // prerender on the server
   try {
     const canvas = document.createElement('canvas');
     return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));

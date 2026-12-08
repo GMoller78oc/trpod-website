@@ -24,9 +24,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2 group">
+          <a href="#" aria-label="TPROD Solutions – home" className="flex items-center gap-2 group">
             {/* TPROD Logo abstraction or text */}
-            <div className="font-bold text-2xl tracking-tighter text-white flex items-center">
+            <div aria-hidden="true" className="font-bold text-2xl tracking-tighter text-white flex items-center">
               TPR<span className="relative inline-block w-8 h-8 mx-0.5">
                   <Cloud className="absolute inset-0 text-brand-teal w-full h-full" strokeWidth={1.5} />
                   <Database className="absolute inset-0 m-auto text-brand-red w-4 h-4" strokeWidth={2} />
@@ -90,10 +90,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div>
             <h4 className="font-semibold text-lg mb-6">Services</h4>
             <ul className="space-y-3 text-zinc-500">
-              <li><a href="#" className="hover:text-brand-teal transition-colors">Cloud Solutions</a></li>
-              <li><a href="#" className="hover:text-brand-teal transition-colors">Power Platform</a></li>
-              <li><a href="#" className="hover:text-brand-teal transition-colors">CRM Administration</a></li>
-              <li><a href="#" className="hover:text-brand-teal transition-colors">Fabric Data Architecture</a></li>
+              <li><a href="#services" className="hover:text-brand-teal transition-colors">Cloud Solutions</a></li>
+              <li><a href="#services" className="hover:text-brand-teal transition-colors">Power Platform</a></li>
+              <li><a href="#services" className="hover:text-brand-teal transition-colors">CRM Administration</a></li>
+              <li><a href="#services" className="hover:text-brand-teal transition-colors">Fabric Data Architecture</a></li>
+              <li><a href="#services" className="hover:text-brand-teal transition-colors">EPM with Fabric Planner</a></li>
             </ul>
           </div>
 
