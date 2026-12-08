@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Cloud, Cog, Database, Network, ArrowRight, CheckCircle2, Code } from 'lucide-react';
+import TiltCard, { Depth } from './TiltCard';
 
 const services = [
   {
@@ -127,54 +128,79 @@ export default function Services() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
-                  onClick={() => setActiveService(service)}
-                  className={`group relative cursor-pointer p-6 rounded-xl transition-all duration-500 border ${
-                    isActive 
-                      ? 'glass-card accent-glow border-brand-teal/30 shadow-lg shadow-brand-teal/5' 
-                      : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-white/10'
-                  }`}
                 >
-                  {/* Highlight Badge for Fabric */}
-                  {service.highlight && (
-                    <div className="absolute -top-3 -right-2 bg-brand-teal/20 text-brand-teal border border-brand-teal/30 text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full flex items-center gap-2 backdrop-blur-sm shadow-lg shadow-brand-teal/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
-                      Featured
-                    </div>
-                  )}
+                  <TiltCard
+                    max={7}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isActive}
+                    onClick={() => setActiveService(service)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveService(service);
+                      }
+                    }}
+                    className="group relative cursor-pointer p-6 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand-teal/60"
+                  >
+                    {/* Card surface: kept on its own layer so the glass blur doesn't flatten the 3D content */}
+                    <div
+                      aria-hidden
+                      className={`absolute inset-0 rounded-xl transition-all duration-500 border ${
+                        isActive
+                          ? 'glass-card accent-glow border-brand-teal/30 shadow-lg shadow-brand-teal/5'
+                          : 'bg-white/5 border-transparent group-hover:bg-white/10 group-hover:border-white/10'
+                      }`}
+                    />
 
-                  <div className="flex items-start gap-5">
-                    <div className={`shrink-0 w-14 h-14 rounded glass-card flex items-center justify-center transition-colors duration-500 ${
-                      isActive ? service.iconBg : 'bg-transparent text-zinc-400'
-                    }`}>
-                      {service.icon}
-                    </div>
-                    
-                    <div className="flex-1">
-                      <h3 className={`text-sm md:text-base font-bold uppercase tracking-[0.15em] transition-colors duration-300 mb-1 ${
-                        isActive ? 'text-white' : 'text-zinc-400 group-hover:text-white'
-                      }`}>
-                        {service.title}
-                      </h3>
-                      <p className={`text-xs transition-colors duration-300 ${
-                        isActive ? 'text-zinc-300' : 'text-zinc-600'
-                      }`}>
-                        {service.shortDesc}
-                      </p>
-                    </div>
+                    {/* Highlight Badge for Fabric */}
+                    {service.highlight && (
+                      <Depth z={50} className="absolute -top-3 -right-2 z-10">
+                        <div className="bg-brand-teal/20 text-brand-teal border border-brand-teal/30 text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full flex items-center gap-2 backdrop-blur-sm shadow-lg shadow-brand-teal/10">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></span>
+                          Featured
+                        </div>
+                      </Depth>
+                    )}
 
-                    <div className={`shrink-0 mt-3 transition-transform duration-500 ${
-                      isActive ? 'text-brand-teal translate-x-1' : 'text-zinc-600 group-hover:translate-x-1 group-hover:text-zinc-400'
-                    }`}>
-                      <ArrowRight size={20} />
+                    <div className="relative flex items-start gap-5" style={{ transformStyle: 'preserve-3d' }}>
+                      <Depth z={40} className="shrink-0">
+                        <div className={`w-14 h-14 rounded glass-card flex items-center justify-center transition-colors duration-500 ${
+                          isActive ? service.iconBg : 'bg-transparent text-zinc-400'
+                        }`}>
+                          {service.icon}
+                        </div>
+                      </Depth>
+
+                      <Depth z={22} className="flex-1">
+                        <h3 className={`text-sm md:text-base font-bold uppercase tracking-[0.15em] transition-colors duration-300 mb-1 ${
+                          isActive ? 'text-white' : 'text-zinc-400 group-hover:text-white'
+                        }`}>
+                          {service.title}
+                        </h3>
+                        <p className={`text-xs transition-colors duration-300 ${
+                          isActive ? 'text-zinc-300' : 'text-zinc-600'
+                        }`}>
+                          {service.shortDesc}
+                        </p>
+                      </Depth>
+
+                      <Depth z={30} className="shrink-0 mt-3">
+                        <div className={`transition-transform duration-500 ${
+                          isActive ? 'text-brand-teal translate-x-1' : 'text-zinc-600 group-hover:translate-x-1 group-hover:text-zinc-400'
+                        }`}>
+                          <ArrowRight size={20} />
+                        </div>
+                      </Depth>
                     </div>
-                  </div>
+                  </TiltCard>
                 </motion.div>
               );
             })}
           </div>
 
           {/* Details Panel */}
-          <div className="w-full lg:w-7/12 relative">
+          <TiltCard max={3} lift={0} className="w-full lg:w-7/12 relative rounded-xl">
             <div className="absolute inset-0 glass-card rounded-xl overflow-hidden border border-white/5">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -230,7 +256,7 @@ export default function Services() {
                 </motion.div>
               </AnimatePresence>
             </div>
-          </div>
+          </TiltCard>
         </div>
       </div>
     </section>

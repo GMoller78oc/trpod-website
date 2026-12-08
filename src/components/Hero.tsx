@@ -1,9 +1,21 @@
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+
+// Loaded on demand so three.js stays out of the initial bundle.
+const NetworkScene = lazy(() => import('./three/NetworkScene'));
+
+function supportsWebGL() {
+  try {
+    const canvas = document.createElement('canvas');
+    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 export default function Hero() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"]
@@ -11,6 +23,20 @@ export default function Hero() {
   
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+
+  const reducedMotion = useReducedMotion() ?? false;
+  const [webgl] = useState(supportsWebGL);
+  const [visible, setVisible] = useState(true);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  // Stop rendering the 3D scene while the hero is off-screen.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section 
@@ -27,6 +53,22 @@ export default function Hero() {
           style={{ y, opacity }}
           className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-brand-red/5 rounded-full blur-[100px]" 
         />
+        {webgl && (
+          <div
+            className={`absolute inset-0 transition-opacity duration-[1500ms] ease-out ${
+              sceneReady ? 'opacity-50 lg:opacity-100' : 'opacity-0'
+            }`}
+          >
+            <Suspense fallback={null}>
+              <NetworkScene
+                progress={scrollYProgress}
+                reducedMotion={reducedMotion}
+                active={visible}
+                onReady={() => setSceneReady(true)}
+              />
+            </Suspense>
+          </div>
+        )}
       </div>
 
       <div className="max-w-7xl mx-auto w-full">
